@@ -1,0 +1,94 @@
+{
+  "model": "majority",
+  "dataset": "qevasion",
+  "setting": "source",
+  "split": "test",
+  "label_names": [
+    "Clear Reply",
+    "Ambivalent Reply",
+    "Clear Non-Reply"
+  ],
+  "n": 308,
+  "accuracy": 0.6688311688311688,
+  "macro_precision": 0.22294372294372292,
+  "macro_recall": 0.3333333333333333,
+  "macro_f1": 0.26718547341115434,
+  "weighted_f1": 0.5361059174288746,
+  "per_class": {
+    "Clear Reply": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 79
+    },
+    "Ambivalent Reply": {
+      "precision": 0.6688311688311688,
+      "recall": 1.0,
+      "f1": 0.8015564202334631,
+      "support": 206
+    },
+    "Clear Non-Reply": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 23
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Clear Reply",
+      "Ambivalent Reply",
+      "Clear Non-Reply"
+    ],
+    "matrix": [
+      [
+        0,
+        79,
+        0
+      ],
+      [
+        0,
+        206,
+        0
+      ],
+      [
+        0,
+        23,
+        0
+      ]
+    ]
+  },
+  "meta": {
+    "seed": 42,
+    "runtime": {
+      "timestamp": "2026-12-16T09:19:32",
+      "python": "3.10.22",
+      "platform": "Linux-6.6.117-45.14.1.tl4.x86_64-x86_64-with-glibc2.39",
+      "command": "scripts/run_main.py --config configs/config.yaml --stage all",
+      "git_commit": "40b141b123a691de5fd6588bf6637ecf1da70a14",
+      "packages": {
+        "numpy": "1.26.4",
+        "pandas": "2.2.2",
+        "scipy": "1.13.1",
+        "sklearn": "1.5.2",
+        "torch": "2.4.1+cu121",
+        "transformers": "4.44.2",
+        "datasets": "2.21.0",
+        "sentence_transformers": "3.1.1",
+        "pyarrow": "17.0.0"
+      },
+      "cuda_available": true,
+      "cuda_version": "12.1",
+      "gpu_name": "Tesla V100-SXM2-32GB",
+      "gpu_capability": [
+        7,
+        0
+      ],
+      "gpu_memory_gb": 31.73,
+      "device": "cuda:0 Tesla V100-SXM2-32GB (31.7 GB, sm_70)"
+    },
+    "majority_label": 1,
+    "majority_label_name": "Ambivalent Reply"
+  },
+  "val_n": 499
+}

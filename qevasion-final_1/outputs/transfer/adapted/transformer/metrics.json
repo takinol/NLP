@@ -1,0 +1,115 @@
+{
+  "model": "transformer",
+  "dataset": "qnli",
+  "setting": "adapted_retrain",
+  "split": "test",
+  "label_names": [
+    "Entailment",
+    "Not Entailment"
+  ],
+  "n": 5463,
+  "accuracy": 0.8504484715357862,
+  "macro_precision": 0.8512541853165536,
+  "macro_recall": 0.8507098046143935,
+  "macro_f1": 0.850414769664295,
+  "weighted_f1": 0.8503905207567585,
+  "per_class": {
+    "Entailment": {
+      "precision": 0.8315160042208934,
+      "recall": 0.8749074759437454,
+      "f1": 0.8526600541027953,
+      "support": 2702
+    },
+    "Not Entailment": {
+      "precision": 0.8709923664122138,
+      "recall": 0.8265121332850417,
+      "f1": 0.8481694852257945,
+      "support": 2761
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Entailment",
+      "Not Entailment"
+    ],
+    "matrix": [
+      [
+        2364,
+        338
+      ],
+      [
+        479,
+        2282
+      ]
+    ]
+  },
+  "meta": {
+    "seed": 42,
+    "runtime": {
+      "timestamp": "2026-12-16T09:22:27",
+      "python": "3.10.22",
+      "platform": "Linux-6.6.117-45.14.1.tl4.x86_64-x86_64-with-glibc2.39",
+      "command": "scripts/run_main.py --config configs/config.yaml --stage all",
+      "git_commit": "40b141b123a691de5fd6588bf6637ecf1da70a14",
+      "packages": {
+        "numpy": "1.26.4",
+        "pandas": "2.2.2",
+        "scipy": "1.13.1",
+        "sklearn": "1.5.2",
+        "torch": "2.4.1+cu121",
+        "transformers": "4.44.2",
+        "datasets": "2.21.0",
+        "sentence_transformers": "3.1.1",
+        "pyarrow": "17.0.0"
+      },
+      "cuda_available": true,
+      "cuda_version": "12.1",
+      "gpu_name": "Tesla V100-SXM2-32GB",
+      "gpu_capability": [
+        7,
+        0
+      ],
+      "gpu_memory_gb": 31.73,
+      "device": "cuda:0 Tesla V100-SXM2-32GB (31.7 GB, sm_70)"
+    },
+    "transformer_model": "bert-base-uncased",
+    "max_length": 512,
+    "best_epoch": 4,
+    "precision": "fp16",
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.5579,
+        "epoch_seconds": 15.8,
+        "val_loss": 0.4627,
+        "val_accuracy": 0.7911,
+        "val_macro_f1": 0.7903
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.3309,
+        "epoch_seconds": 15.9,
+        "val_loss": 0.4328,
+        "val_accuracy": 0.8278,
+        "val_macro_f1": 0.8278
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.187,
+        "epoch_seconds": 15.8,
+        "val_loss": 0.5764,
+        "val_accuracy": 0.82,
+        "val_macro_f1": 0.8194
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.1122,
+        "epoch_seconds": 15.8,
+        "val_loss": 0.6704,
+        "val_accuracy": 0.8311,
+        "val_macro_f1": 0.8311
+      }
+    ]
+  },
+  "val_n": 900
+}

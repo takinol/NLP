@@ -1,0 +1,20 @@
+# 先按 README 安装与本机 CUDA 匹配的 PyTorch（V100 推荐 cu118 轮子），已装好时本行会自动跳过
+torch==2.4.1
+
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.2
+scikit-learn==1.5.2
+joblib==1.4.2
+pyarrow==17.0.0
+PyYAML==6.0.2
+matplotlib==3.9.2
+
+# HuggingFace 生态（版本锁定，datasets 2.x 才能直接加载 QEvasion / GLUE parquet+脚本）
+datasets==2.21.0
+huggingface-hub==0.25.2
+transformers==4.44.2
+sentence-transformers==3.1.1
+
+# 开发/测试
+pytest==8.3.3

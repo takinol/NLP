@@ -1,0 +1,88 @@
+{
+  "model": "embedding",
+  "dataset": "qnli",
+  "setting": "direct_transfer",
+  "split": "test",
+  "label_names": [
+    "Entailment",
+    "Not Entailment"
+  ],
+  "n": 5463,
+  "accuracy": 0.6331685886875343,
+  "macro_precision": 0.6648815682694258,
+  "macro_recall": 0.6307255333688462,
+  "macro_f1": 0.6121062194230126,
+  "weighted_f1": 0.6130824015020437,
+  "per_class": {
+    "Entailment": {
+      "precision": 0.7345430107526881,
+      "recall": 0.40451517394522574,
+      "f1": 0.5217183770883055,
+      "support": 2702
+    },
+    "Not Entailment": {
+      "precision": 0.5952201257861636,
+      "recall": 0.8569358927924665,
+      "f1": 0.7024940617577197,
+      "support": 2761
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Entailment",
+      "Not Entailment"
+    ],
+    "matrix": [
+      [
+        1093,
+        1609
+      ],
+      [
+        395,
+        2366
+      ]
+    ]
+  },
+  "meta": {
+    "direct_label_map": {
+      "0": 0,
+      "1": 1,
+      "2": 1
+    },
+    "source_label_names": [
+      "Clear Reply",
+      "Ambivalent Reply",
+      "Clear Non-Reply"
+    ],
+    "note": "源任务模型直接预测迁移测试集，按标签映射聚合源类别概率；未使用任何目标域训练数据",
+    "runtime": {
+      "timestamp": "2026-12-16T09:23:58",
+      "python": "3.10.22",
+      "platform": "Linux-6.6.117-45.14.1.tl4.x86_64-x86_64-with-glibc2.39",
+      "command": "scripts/run_main.py --config configs/config.yaml --stage all",
+      "git_commit": "40b141b123a691de5fd6588bf6637ecf1da70a14",
+      "packages": {
+        "numpy": "1.26.4",
+        "pandas": "2.2.2",
+        "scipy": "1.13.1",
+        "sklearn": "1.5.2",
+        "torch": "2.4.1+cu121",
+        "transformers": "4.44.2",
+        "datasets": "2.21.0",
+        "sentence_transformers": "3.1.1",
+        "pyarrow": "17.0.0"
+      },
+      "cuda_available": true,
+      "cuda_version": "12.1",
+      "gpu_name": "Tesla V100-SXM2-32GB",
+      "gpu_capability": [
+        7,
+        0
+      ],
+      "gpu_memory_gb": 31.73,
+      "device": "cuda:0 Tesla V100-SXM2-32GB (31.7 GB, sm_70)"
+    },
+    "embedding_model": "BAAI/bge-base-en-v1.5",
+    "source_C": 1.0
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "n_train_labeled": 2873,
+  "n_coarse": 3,
+  "n_fine": 9,
+  "consistency_rate": 1.0,
+  "n_violations": 0,
+  "mapping_fine_id_to_coarse_id": {
+    "0": 0,
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 2,
+    "7": 2,
+    "8": 2
+  },
+  "mapping_fine_name_to_coarse_name": {
+    "Explicit": "Clear Reply",
+    "Implicit": "Ambivalent Reply",
+    "Dodging": "Ambivalent Reply",
+    "General": "Ambivalent Reply",
+    "Deflection": "Ambivalent Reply",
+    "Partial/half-answer": "Ambivalent Reply",
+    "Declining to answer": "Clear Non-Reply",
+    "Claims ignorance": "Clear Non-Reply",
+    "Clarification": "Clear Non-Reply"
+  },
+  "per_fine_label": {
+    "Explicit": {
+      "count": 885,
+      "majority_clarity": "Clear Reply",
+      "majority_count": 885,
+      "purity": 1.0,
+      "clarity_breakdown": {
+        "Clear Reply": 885
+      }
+    },
+    "Implicit": {
+      "count": 393,
+      "majority_clarity": "Ambivalent Reply",
+      "majority_count": 393,
+      "purity": 1.0,
+      "clarity_breakdown": {
+        "Ambivalent Reply": 393
+      }
+    },
+    "Dodging": {
+      "count": 597,
+      "majority_clarity": "Ambivalent Reply",
+      "majority_count": 597,
+      "purity": 1.0,
+      "clarity_breakdown": {
+        "Ambivalent Reply": 597
+      }
+    },
+    "General": {
+      "count": 320,
+      "majority_clarity": "Ambivalent Reply",
+      "majority_count": 320,
+      "purity": 1.0,
+      "clarity_breakdown": {
+        "Ambivalent Reply": 320
+      }
+    },
+    "Deflection": {
+      "count": 321,
+      "majority_clarity": "Ambivalent Reply",
+      "majority_count": 321,
+      "purity": 1.0,
+      "clarity_breakdown": {
+        "Ambivalent Reply": 321
+      }
+    },
+    "Partial/half-answer": {
+      "count": 62,
+      "majority_clarity": "Ambivalent Reply",
+      "majority_count": 62,
+      "purity": 1.0,
+      "clarity_breakdown": {
+        "Ambivalent Reply": 62
+      }
+    },
+    "Declining to answer": {
+      "count": 117,
+      "majority_clarity": "Clear Non-Reply",
+      "majority_count": 117,
+      "purity": 1.0,
+      "clarity_breakdown": {
+        "Clear Non-Reply": 117
+      }
+    },
+    "Claims ignorance": {
+      "count": 102,
+      "majority_clarity": "Clear Non-Reply",
+      "majority_count": 102,
+      "purity": 1.0,
+      "clarity_breakdown": {
+        "Clear Non-Reply": 102
+      }
+    },
+    "Clarification": {
+      "count": 76,
+      "majority_clarity": "Clear Non-Reply",
+      "majority_count": 76,
+      "purity": 1.0,
+      "clarity_breakdown": {
+        "Clear Non-Reply": 76
+      }
+    }
+  },
+  "note": "train 中每个 evasion_label 都只对应唯一 clarity_label 时 consistency_rate=1.0"
+}

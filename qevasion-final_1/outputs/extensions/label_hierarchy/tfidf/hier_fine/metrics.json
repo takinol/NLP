@@ -1,0 +1,217 @@
+{
+  "model": "tfidf",
+  "dataset": "qevasion_val",
+  "setting": "hierarchy_hier_fine",
+  "split": "val",
+  "label_names": [
+    "Explicit",
+    "Implicit",
+    "Dodging",
+    "General",
+    "Deflection",
+    "Partial/half-answer",
+    "Declining to answer",
+    "Claims ignorance",
+    "Clarification"
+  ],
+  "n": 499,
+  "accuracy": 0.3306613226452906,
+  "macro_precision": 0.3387570080118555,
+  "macro_recall": 0.26005767281078773,
+  "macro_f1": 0.2792545909832317,
+  "weighted_f1": 0.317892863678065,
+  "per_class": {
+    "Explicit": {
+      "precision": 0.4120603015075377,
+      "recall": 0.5578231292517006,
+      "f1": 0.47398843930635837,
+      "support": 147
+    },
+    "Implicit": {
+      "precision": 0.29213483146067415,
+      "recall": 0.3058823529411765,
+      "f1": 0.2988505747126437,
+      "support": 85
+    },
+    "Dodging": {
+      "precision": 0.3287671232876712,
+      "recall": 0.26666666666666666,
+      "f1": 0.294478527607362,
+      "support": 90
+    },
+    "General": {
+      "precision": 0.13636363636363635,
+      "recall": 0.11320754716981132,
+      "f1": 0.12371134020618557,
+      "support": 53
+    },
+    "Deflection": {
+      "precision": 0.18461538461538463,
+      "recall": 0.21052631578947367,
+      "f1": 0.19672131147540983,
+      "support": 57
+    },
+    "Partial/half-answer": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 13
+    },
+    "Declining to answer": {
+      "precision": 0.4,
+      "recall": 0.17391304347826086,
+      "f1": 0.24242424242424243,
+      "support": 23
+    },
+    "Claims ignorance": {
+      "precision": 0.8333333333333334,
+      "recall": 0.3125,
+      "f1": 0.45454545454545453,
+      "support": 16
+    },
+    "Clarification": {
+      "precision": 0.46153846153846156,
+      "recall": 0.4,
+      "f1": 0.42857142857142855,
+      "support": 15
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Explicit",
+      "Implicit",
+      "Dodging",
+      "General",
+      "Deflection",
+      "Partial/half-answer",
+      "Declining to answer",
+      "Claims ignorance",
+      "Clarification"
+    ],
+    "matrix": [
+      [
+        82,
+        15,
+        21,
+        8,
+        19,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        34,
+        26,
+        4,
+        6,
+        12,
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        30,
+        12,
+        24,
+        14,
+        9,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        20,
+        11,
+        8,
+        6,
+        7,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        15,
+        16,
+        7,
+        7,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        3,
+        0,
+        2,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        8,
+        3,
+        2,
+        0,
+        1,
+        0,
+        4,
+        0,
+        5
+      ],
+      [
+        4,
+        3,
+        1,
+        1,
+        1,
+        0,
+        1,
+        5,
+        0
+      ],
+      [
+        2,
+        0,
+        6,
+        0,
+        0,
+        0,
+        1,
+        0,
+        6
+      ]
+    ]
+  },
+  "meta": {
+    "seed": 42,
+    "n_train": 2873,
+    "n_eval": 499,
+    "eval_split": "val (QEvasion 官方 test 无 evasion_label)",
+    "direct_best_params": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "C": 2.0,
+      "n_features": 10768
+    },
+    "fine_best_params": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": "balanced",
+      "C": 2.0,
+      "n_features": 60000
+    }
+  }
+}

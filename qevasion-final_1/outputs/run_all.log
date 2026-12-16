@@ -1,0 +1,255 @@
+nohup: ignoring input
+09:19:24 | INFO    | prepare_data | === QEvasion (Clear Reply, Ambivalent Reply, Clear Non-Reply) ===
+09:19:24 | INFO    | prepare_data |   train n=2873  label_dist={'Clear Reply': 885, 'Ambivalent Reply': 1693, 'Clear Non-Reply': 295}  avg_q_tokens=14.3  avg_a_tokens=290.9
+09:19:24 | INFO    | prepare_data |   val   n=499  label_dist={'Clear Reply': 147, 'Ambivalent Reply': 298, 'Clear Non-Reply': 54}  avg_q_tokens=15.3  avg_a_tokens=300.6
+09:19:24 | INFO    | prepare_data |   test  n=308  label_dist={'Clear Reply': 79, 'Ambivalent Reply': 206, 'Clear Non-Reply': 23}  avg_q_tokens=15.3  avg_a_tokens=326.3
+09:19:24 | INFO    | prepare_data |   来源泄漏检查: 重叠分组=0, 受影响测试样本=0 (0.0%), 跨划分重复对=0
+09:19:24 | INFO    | prepare_data | === qnli (Entailment, Not Entailment) ===
+09:19:24 | INFO    | prepare_data |   train n=5100  label_dist={'Entailment': 2550, 'Not Entailment': 2550}  avg_q_tokens=9.8  avg_a_tokens=26.5
+09:19:24 | INFO    | prepare_data |   val   n=900  label_dist={'Entailment': 450, 'Not Entailment': 450}  avg_q_tokens=9.8  avg_a_tokens=26.5
+09:19:24 | INFO    | prepare_data |   test  n=5463  label_dist={'Entailment': 2702, 'Not Entailment': 2761}  avg_q_tokens=10.0  avg_a_tokens=27.6
+09:19:24 | INFO    | prepare_data |   来源泄漏检查: 重叠分组=0, 受影响测试样本=0 (0.0%), 跨划分重复对=0
+09:19:24 | INFO    | prepare_data | 处理后数据已保存到 /workspace/qevasion_final/data/processed
+09:19:29 | INFO    | eda | EDA 图与摘要已输出: /workspace/qevasion_final/outputs/figures
+09:19:29 | INFO    | eda | 摘要文件: /workspace/qevasion_final/outputs/eda_summary.md
+09:19:32 | INFO    | run_main | 设备: cuda:0 Tesla V100-SXM2-32GB (31.7 GB, sm_70)
+09:19:32 | INFO    | run_main | >>> [源任务] 训练/评估 majority
+09:19:32 | INFO    | datasets | PyTorch version 2.4.1 available.
+09:19:33 | INFO    | src.experiment | [source/majority/qevasion] n=308 acc=0.6688 macro_f1=0.2672 macro_P=0.2229 macro_R=0.3333
+09:19:33 | INFO    | run_main | >>> [源任务] 训练/评估 tfidf
+09:19:39 | INFO    | src.models.tfidf | TF-IDF+LR 训练完成: best={'ngram_range': [1, 1], 'class_weight': 'balanced', 'C': 2.0, 'n_features': 10768} (val_macro_f1=0.5224)
+09:19:40 | INFO    | src.experiment | [source/tfidf/qevasion] n=308 acc=0.6169 macro_f1=0.4096 macro_P=0.4248 macro_R=0.4058
+09:19:40 | INFO    | run_main | >>> [源任务] 训练/评估 embedding
+09:19:40 | INFO    | src.models.embedding | 加载句向量模型 BAAI/bge-base-en-v1.5 ...
+09:19:40 | INFO    | sentence_transformers.SentenceTransformer | Load pretrained SentenceTransformer: BAAI/bge-base-en-v1.5
+09:20:02 | INFO    | src.models.embedding | Embedding+LR 训练完成: best C=1.0 (val_macro_f1=0.5423)
+09:20:02 | INFO    | src.experiment | [source/embedding/qevasion] n=308 acc=0.5909 macro_f1=0.5061 macro_P=0.5070 macro_R=0.5300
+09:20:02 | INFO    | run_main | >>> [源任务] 训练/评估 transformer
+09:20:02 | INFO    | src.models.transformer | 加载 Transformer 模型 bert-base-uncased (num_labels=3) -> cuda
+/root/miniconda/envs/qevasion/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at bert-base-uncased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+09:20:04 | INFO    | src.models.transformer | 开始微调: model=bert-base-uncased train=2873 val=499 epochs=4 bs=16 max_len=512 lr=2e-05 precision=fp16
+09:20:35 | INFO    | src.models.transformer | epoch 1/4 {'epoch': 1, 'train_loss': 0.9679, 'epoch_seconds': 26.4, 'val_loss': 0.802, 'val_accuracy': 0.6473, 'val_macro_f1': 0.4271}
+09:21:05 | INFO    | src.models.transformer | epoch 2/4 {'epoch': 2, 'train_loss': 0.7621, 'epoch_seconds': 26.3, 'val_loss': 0.7826, 'val_accuracy': 0.6573, 'val_macro_f1': 0.5165}
+09:21:36 | INFO    | src.models.transformer | epoch 3/4 {'epoch': 3, 'train_loss': 0.6114, 'epoch_seconds': 26.3, 'val_loss': 0.7627, 'val_accuracy': 0.6673, 'val_macro_f1': 0.5609}
+09:22:06 | INFO    | src.models.transformer | epoch 4/4 {'epoch': 4, 'train_loss': 0.4898, 'epoch_seconds': 26.4, 'val_loss': 0.7795, 'val_accuracy': 0.6593, 'val_macro_f1': 0.5644}
+09:22:06 | INFO    | src.models.transformer | 恢复验证集最佳模型 (epoch=4, val_macro_f1=0.5644)
+09:22:09 | INFO    | src.experiment | [source/transformer/qevasion] n=308 acc=0.6851 macro_f1=0.5329 macro_P=0.6885 macro_R=0.4994
+09:22:09 | INFO    | run_main | 源任务完成: {'majority': {'n': 308, 'accuracy': 0.6688311688311688, 'macro_precision': 0.22294372294372292, 'macro_recall': 0.3333333333333333, 'macro_f1': 0.26718547341115434, 'weighted_f1': 0.5361059174288746}, 'tfidf': {'n': 308, 'accuracy': 0.6168831168831169, 'macro_precision': 0.42481041723314905, 'macro_recall': 0.4057650417755359, 'macro_f1': 0.4096125706310078, 'weighted_f1': 0.5922765118989877}, 'embedding': {'n': 308, 'accuracy': 0.5909090909090909, 'macro_precision': 0.5069730188145868, 'macro_recall': 0.5300292277358923, 'macro_f1': 0.5061170356736859, 'weighted_f1': 0.6103869740393315}, 'transformer': {'n': 308, 'accuracy': 0.685064935064935, 'macro_precision': 0.6884779516358464, 'macro_recall': 0.4994434084420245, 'macro_f1': 0.5329419865832874, 'weighted_f1': 0.6704220569813527}}
+09:22:09 | INFO    | run_main | >>> [迁移-适配后训练] majority on qnli
+09:22:09 | INFO    | src.experiment | [adapted_retrain/majority/qnli] n=5463 acc=0.4946 macro_f1=0.3309 macro_P=0.2473 macro_R=0.5000
+09:22:09 | INFO    | run_main | >>> [迁移-适配后训练] tfidf on qnli
+09:22:11 | INFO    | src.models.tfidf | TF-IDF+LR 训练完成: best={'ngram_range': [1, 1], 'class_weight': None, 'C': 2.0, 'n_features': 9627} (val_macro_f1=0.5498)
+09:22:11 | INFO    | src.experiment | [adapted_retrain/tfidf/qnli] n=5463 acc=0.5680 macro_f1=0.5675 macro_P=0.5679 macro_R=0.5677
+09:22:11 | INFO    | run_main | >>> [迁移-适配后训练] embedding on qnli
+09:22:11 | INFO    | src.models.embedding | 加载句向量模型 BAAI/bge-base-en-v1.5 ...
+09:22:11 | INFO    | sentence_transformers.SentenceTransformer | Load pretrained SentenceTransformer: BAAI/bge-base-en-v1.5
+09:22:27 | INFO    | src.models.embedding | Embedding+LR 训练完成: best C=1.0 (val_macro_f1=0.7611)
+09:22:27 | INFO    | src.experiment | [adapted_retrain/embedding/qnli] n=5463 acc=0.7611 macro_f1=0.7611 macro_P=0.7614 macro_R=0.7613
+09:22:27 | INFO    | run_main | >>> [迁移-适配后训练] transformer on qnli
+09:22:27 | INFO    | src.models.transformer | 加载 Transformer 模型 bert-base-uncased (num_labels=2) -> cuda
+/root/miniconda/envs/qevasion/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at bert-base-uncased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+09:22:28 | INFO    | src.models.transformer | 开始微调: model=bert-base-uncased train=5100 val=900 epochs=4 bs=16 max_len=512 lr=2e-05 precision=fp16
+09:22:46 | INFO    | src.models.transformer | epoch 1/4 {'epoch': 1, 'train_loss': 0.5579, 'epoch_seconds': 15.8, 'val_loss': 0.4627, 'val_accuracy': 0.7911, 'val_macro_f1': 0.7903}
+09:23:04 | INFO    | src.models.transformer | epoch 2/4 {'epoch': 2, 'train_loss': 0.3309, 'epoch_seconds': 15.9, 'val_loss': 0.4328, 'val_accuracy': 0.8278, 'val_macro_f1': 0.8278}
+09:23:22 | INFO    | src.models.transformer | epoch 3/4 {'epoch': 3, 'train_loss': 0.187, 'epoch_seconds': 15.8, 'val_loss': 0.5764, 'val_accuracy': 0.82, 'val_macro_f1': 0.8194}
+09:23:40 | INFO    | src.models.transformer | epoch 4/4 {'epoch': 4, 'train_loss': 0.1122, 'epoch_seconds': 15.8, 'val_loss': 0.6704, 'val_accuracy': 0.8311, 'val_macro_f1': 0.8311}
+09:23:40 | INFO    | src.models.transformer | 恢复验证集最佳模型 (epoch=4, val_macro_f1=0.8311)
+09:23:51 | INFO    | src.experiment | [adapted_retrain/transformer/qnli] n=5463 acc=0.8504 macro_f1=0.8504 macro_P=0.8513 macro_R=0.8507
+09:23:51 | INFO    | run_main | 适配后训练完成: {'majority': {'n': 5463, 'accuracy': 0.4946000366099213, 'macro_precision': 0.24730001830496065, 'macro_recall': 0.5, 'macro_f1': 0.3309246785058175, 'weighted_f1': 0.3273507162082076}, 'tfidf': {'n': 5463, 'accuracy': 0.5680029287937031, 'macro_precision': 0.5679230626442626, 'macro_recall': 0.5676875969642727, 'macro_f1': 0.5674630759362193, 'weighted_f1': 0.5676281086750355}, 'embedding': {'n': 5463, 'accuracy': 0.7611202635914333, 'macro_precision': 0.7614407495728261, 'macro_recall': 0.7612920902353844, 'macro_f1': 0.7611061433812498, 'weighted_f1': 0.7610863078478967}, 'transformer': {'n': 5463, 'accuracy': 0.8504484715357862, 'macro_precision': 0.8512541853165536, 'macro_recall': 0.8507098046143935, 'macro_f1': 0.850414769664295, 'weighted_f1': 0.8503905207567585}}
+09:23:51 | INFO    | run_main | >>> [直接迁移] 源模型 tfidf -> qnli test
+09:23:51 | INFO    | src.experiment | [direct_transfer/tfidf/qnli] n=5463 acc=0.5052 macro_f1=0.3493 macro_P=0.4998 macro_R=0.5000
+09:23:51 | INFO    | run_main | >>> [直接迁移] 源模型 embedding -> qnli test
+09:23:51 | INFO    | src.models.embedding | 加载句向量模型 BAAI/bge-base-en-v1.5 ...
+09:23:51 | INFO    | sentence_transformers.SentenceTransformer | Load pretrained SentenceTransformer: BAAI/bge-base-en-v1.5
+09:23:58 | INFO    | src.experiment | [direct_transfer/embedding/qnli] n=5463 acc=0.6332 macro_f1=0.6121 macro_P=0.6649 macro_R=0.6307
+09:23:58 | INFO    | run_main | >>> [直接迁移] 源模型 transformer -> qnli test
+09:24:09 | INFO    | src.experiment | [direct_transfer/transformer/qnli] n=5463 acc=0.7124 macro_f1=0.7124 macro_P=0.7129 macro_R=0.7126
+09:24:09 | INFO    | run_main | 直接迁移完成: {'tfidf': {'n': 5463, 'accuracy': 0.5052169137836353, 'macro_precision': 0.49982360940065684, 'macro_recall': 0.49998894134785804, 'macro_f1': 0.34932455771640664, 'weighted_f1': 0.3527642170312782}, 'embedding': {'n': 5463, 'accuracy': 0.6331685886875343, 'macro_precision': 0.6648815682694258, 'macro_recall': 0.6307255333688462, 'macro_f1': 0.6121062194230126, 'weighted_f1': 0.6130824015020437}, 'transformer': {'n': 5463, 'accuracy': 0.7124290682775032, 'macro_precision': 0.7128633249914457, 'macro_recall': 0.7126387123600344, 'macro_f1': 0.7123895950951923, 'weighted_f1': 0.7123532057552494}}
+09:24:09 | INFO    | run_main | 全部阶段结束，产物目录: /workspace/qevasion_final/outputs
+09:24:12 | INFO    | run_extension | 设备: cuda:0 Tesla V100-SXM2-32GB (31.7 GB, sm_70)
+09:24:12 | INFO    | run_extension | ===== 扩展一：标签层级 =====
+09:24:13 | INFO    | src.extensions | 标签层级一致性: 1.0000 (violations=0 / 2873); 映射={'Explicit': 'Clear Reply', 'Implicit': 'Ambivalent Reply', 'Dodging': 'Ambivalent Reply', 'General': 'Ambivalent Reply', 'Deflection': 'Ambivalent Reply', 'Partial/half-answer': 'Ambivalent Reply', 'Declining to answer': 'Clear Non-Reply', 'Claims ignorance': 'Clear Non-Reply', 'Clarification': 'Clear Non-Reply'}
+09:24:13 | INFO    | src.extensions | === 标签层级实验: model=tfidf ===
+09:24:20 | INFO    | src.models.tfidf | TF-IDF+LR 训练完成: best={'ngram_range': [1, 1], 'class_weight': 'balanced', 'C': 2.0, 'n_features': 10768} (val_macro_f1=0.5224)
+09:24:28 | INFO    | src.models.tfidf | TF-IDF+LR 训练完成: best={'ngram_range': [1, 2], 'class_weight': 'balanced', 'C': 2.0, 'n_features': 60000} (val_macro_f1=0.2793)
+09:24:28 | INFO    | src.experiment | [hierarchy_direct_coarse/tfidf/qevasion_val] n=499 acc=0.6212 macro_f1=0.5224 macro_P=0.5725 macro_R=0.5051
+09:24:28 | INFO    | src.experiment | [hierarchy_hier_fine/tfidf/qevasion_val] n=499 acc=0.3307 macro_f1=0.2793 macro_P=0.3388 macro_R=0.2601
+09:24:28 | INFO    | src.experiment | [hierarchy_fine_to_coarse_marginal/tfidf/qevasion_val] n=499 acc=0.6192 macro_f1=0.3783 macro_P=0.4932 macro_R=0.4113
+09:24:28 | INFO    | src.extensions | [tfidf] direct coarse macro_f1=0.5224 | hier coarse(marg)=0.3783 | hier fine macro_f1=0.2793
+09:24:28 | INFO    | run_extension | ===== 扩展二：数据效率 =====
+09:24:28 | INFO    | src.extensions | 数据效率实验: dataset=qnli train_pool=5100 val=900 test=5463 fractions=[0.1, 0.3, 1.0] seeds=[42, 43, 44] models=['tfidf', 'embedding', 'transformer']
+09:24:29 | INFO    | src.models.tfidf | TF-IDF+LR 训练完成: best={'ngram_range': [1, 2], 'class_weight': 'balanced', 'C': 2.0, 'n_features': 2735} (val_macro_f1=0.525)
+09:24:29 | INFO    | src.extensions |   [tfidf | 10% | seed=42 | n=510] acc=0.5310 macro_f1=0.5237 (0.4s)
+09:24:29 | INFO    | src.models.tfidf | TF-IDF+LR 训练完成: best={'ngram_range': [1, 2], 'class_weight': 'balanced', 'C': 2.0, 'n_features': 2836} (val_macro_f1=0.5065)
+09:24:29 | INFO    | src.extensions |   [tfidf | 10% | seed=43 | n=510] acc=0.5232 macro_f1=0.5176 (0.4s)
+09:24:29 | INFO    | src.models.tfidf | TF-IDF+LR 训练完成: best={'ngram_range': [1, 2], 'class_weight': 'balanced', 'C': 2.0, 'n_features': 2719} (val_macro_f1=0.4955)
+09:24:30 | INFO    | src.extensions |   [tfidf | 10% | seed=44 | n=510] acc=0.5221 macro_f1=0.5218 (0.4s)
+09:24:30 | INFO    | src.models.tfidf | TF-IDF+LR 训练完成: best={'ngram_range': [1, 2], 'class_weight': 'balanced', 'C': 2.0, 'n_features': 8480} (val_macro_f1=0.531)
+09:24:30 | INFO    | src.extensions |   [tfidf | 30% | seed=42 | n=1530] acc=0.5457 macro_f1=0.5411 (0.5s)
+09:24:30 | INFO    | src.models.tfidf | TF-IDF+LR 训练完成: best={'ngram_range': [1, 2], 'class_weight': 'balanced', 'C': 2.0, 'n_features': 8585} (val_macro_f1=0.5165)
+09:24:31 | INFO    | src.extensions |   [tfidf | 30% | seed=43 | n=1530] acc=0.5415 macro_f1=0.5363 (0.5s)
+09:24:31 | INFO    | src.models.tfidf | TF-IDF+LR 训练完成: best={'ngram_range': [1, 2], 'class_weight': 'balanced', 'C': 2.0, 'n_features': 8503} (val_macro_f1=0.5303)
+09:24:31 | INFO    | src.extensions |   [tfidf | 30% | seed=44 | n=1530] acc=0.5338 macro_f1=0.5301 (0.5s)
+09:24:32 | INFO    | src.models.tfidf | TF-IDF+LR 训练完成: best={'ngram_range': [1, 2], 'class_weight': 'balanced', 'C': 2.0, 'n_features': 27945} (val_macro_f1=0.5355)
+09:24:32 | INFO    | src.extensions |   [tfidf | 100% | seed=42 | n=5100] acc=0.5643 macro_f1=0.5622 (0.9s)
+09:24:33 | INFO    | src.models.tfidf | TF-IDF+LR 训练完成: best={'ngram_range': [1, 2], 'class_weight': 'balanced', 'C': 2.0, 'n_features': 27945} (val_macro_f1=0.5355)
+09:24:33 | INFO    | src.extensions |   [tfidf | 100% | seed=43 | n=5100] acc=0.5643 macro_f1=0.5622 (0.9s)
+09:24:33 | INFO    | src.models.tfidf | TF-IDF+LR 训练完成: best={'ngram_range': [1, 2], 'class_weight': 'balanced', 'C': 2.0, 'n_features': 27945} (val_macro_f1=0.5355)
+09:24:34 | INFO    | src.extensions |   [tfidf | 100% | seed=44 | n=5100] acc=0.5643 macro_f1=0.5622 (0.9s)
+09:24:35 | INFO    | datasets | PyTorch version 2.4.1 available.
+09:24:35 | INFO    | src.models.embedding | 加载句向量模型 BAAI/bge-base-en-v1.5 ...
+09:24:35 | INFO    | sentence_transformers.SentenceTransformer | Load pretrained SentenceTransformer: BAAI/bge-base-en-v1.5
+09:24:51 | INFO    | src.extensions | 句向量编码完成(只编码一次): train=(5100, 2304) val=(900, 2304) test=(5463, 2304), 16.8s
+09:24:51 | INFO    | src.models.embedding | Embedding+LR 训练完成: best C=1.0 (val_macro_f1=0.7155)
+09:24:51 | INFO    | src.extensions |   [embedding | 10% | seed=42 | n=510] acc=0.7311 macro_f1=0.7311 (0.1s)
+09:24:51 | INFO    | src.models.embedding | Embedding+LR 训练完成: best C=1.0 (val_macro_f1=0.731)
+09:24:51 | INFO    | src.extensions |   [embedding | 10% | seed=43 | n=510] acc=0.7216 macro_f1=0.7215 (0.3s)
+09:24:51 | INFO    | src.models.embedding | Embedding+LR 训练完成: best C=1.0 (val_macro_f1=0.6966)
+09:24:51 | INFO    | src.extensions |   [embedding | 10% | seed=44 | n=510] acc=0.7348 macro_f1=0.7347 (0.3s)
+09:24:51 | INFO    | src.models.embedding | Embedding+LR 训练完成: best C=1.0 (val_macro_f1=0.7476)
+09:24:52 | INFO    | src.extensions |   [embedding | 30% | seed=42 | n=1530] acc=0.7446 macro_f1=0.7446 (0.3s)
+09:24:52 | INFO    | src.models.embedding | Embedding+LR 训练完成: best C=1.0 (val_macro_f1=0.7319)
+09:24:52 | INFO    | src.extensions |   [embedding | 30% | seed=43 | n=1530] acc=0.7404 macro_f1=0.7404 (0.3s)
+09:24:52 | INFO    | src.models.embedding | Embedding+LR 训练完成: best C=1.0 (val_macro_f1=0.7367)
+09:24:52 | INFO    | src.extensions |   [embedding | 30% | seed=44 | n=1530] acc=0.7518 macro_f1=0.7518 (0.2s)
+09:24:52 | INFO    | src.models.embedding | Embedding+LR 训练完成: best C=1.0 (val_macro_f1=0.7611)
+09:24:52 | INFO    | src.extensions |   [embedding | 100% | seed=42 | n=5100] acc=0.7611 macro_f1=0.7611 (0.3s)
+09:24:53 | INFO    | src.models.embedding | Embedding+LR 训练完成: best C=1.0 (val_macro_f1=0.7611)
+09:24:53 | INFO    | src.extensions |   [embedding | 100% | seed=43 | n=5100] acc=0.7611 macro_f1=0.7611 (0.4s)
+09:24:53 | INFO    | src.models.embedding | Embedding+LR 训练完成: best C=1.0 (val_macro_f1=0.7611)
+09:24:53 | INFO    | src.extensions |   [embedding | 100% | seed=44 | n=5100] acc=0.7611 macro_f1=0.7611 (0.4s)
+09:24:53 | INFO    | src.models.transformer | 加载 Transformer 模型 bert-base-uncased (num_labels=2) -> cuda
+/root/miniconda/envs/qevasion/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at bert-base-uncased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+09:24:54 | INFO    | src.models.transformer | 开始微调: model=bert-base-uncased train=510 val=900 epochs=4 bs=16 max_len=512 lr=2e-05 precision=fp16
+09:24:59 | INFO    | src.models.transformer | epoch 1/4 {'epoch': 1, 'train_loss': 0.6772, 'epoch_seconds': 1.8, 'val_loss': 0.6237, 'val_accuracy': 0.66, 'val_macro_f1': 0.6561}
+09:25:03 | INFO    | src.models.transformer | epoch 2/4 {'epoch': 2, 'train_loss': 0.5474, 'epoch_seconds': 1.6, 'val_loss': 0.5801, 'val_accuracy': 0.7033, 'val_macro_f1': 0.6989}
+09:25:06 | INFO    | src.models.transformer | epoch 3/4 {'epoch': 3, 'train_loss': 0.4588, 'epoch_seconds': 1.6, 'val_loss': 0.5733, 'val_accuracy': 0.7033, 'val_macro_f1': 0.6959}
+09:25:10 | INFO    | src.models.transformer | epoch 4/4 {'epoch': 4, 'train_loss': 0.3927, 'epoch_seconds': 1.6, 'val_loss': 0.5809, 'val_accuracy': 0.7333, 'val_macro_f1': 0.7333}
+09:25:10 | INFO    | src.models.transformer | 恢复验证集最佳模型 (epoch=4, val_macro_f1=0.7333)
+09:25:20 | INFO    | src.extensions |   [transformer | 10% | seed=42 | n=510] acc=0.7584 macro_f1=0.7583 (27.0s)
+09:25:20 | INFO    | src.models.transformer | 加载 Transformer 模型 bert-base-uncased (num_labels=2) -> cuda
+/root/miniconda/envs/qevasion/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at bert-base-uncased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+09:25:21 | INFO    | src.models.transformer | 开始微调: model=bert-base-uncased train=510 val=900 epochs=4 bs=16 max_len=512 lr=2e-05 precision=fp16
+09:25:25 | INFO    | src.models.transformer | epoch 1/4 {'epoch': 1, 'train_loss': 0.6757, 'epoch_seconds': 1.7, 'val_loss': 0.6295, 'val_accuracy': 0.68, 'val_macro_f1': 0.6785}
+09:25:29 | INFO    | src.models.transformer | epoch 2/4 {'epoch': 2, 'train_loss': 0.5881, 'epoch_seconds': 1.6, 'val_loss': 0.596, 'val_accuracy': 0.71, 'val_macro_f1': 0.7095}
+09:25:33 | INFO    | src.models.transformer | epoch 3/4 {'epoch': 3, 'train_loss': 0.4567, 'epoch_seconds': 1.6, 'val_loss': 0.5772, 'val_accuracy': 0.7378, 'val_macro_f1': 0.7374}
+09:25:37 | INFO    | src.models.transformer | epoch 4/4 {'epoch': 4, 'train_loss': 0.3711, 'epoch_seconds': 1.6, 'val_loss': 0.5601, 'val_accuracy': 0.7467, 'val_macro_f1': 0.7466}
+09:25:37 | INFO    | src.models.transformer | 恢复验证集最佳模型 (epoch=4, val_macro_f1=0.7466)
+09:25:47 | INFO    | src.extensions |   [transformer | 10% | seed=43 | n=510] acc=0.7426 macro_f1=0.7424 (26.5s)
+09:25:47 | INFO    | src.models.transformer | 加载 Transformer 模型 bert-base-uncased (num_labels=2) -> cuda
+/root/miniconda/envs/qevasion/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at bert-base-uncased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+09:25:48 | INFO    | src.models.transformer | 开始微调: model=bert-base-uncased train=510 val=900 epochs=4 bs=16 max_len=512 lr=2e-05 precision=fp16
+09:25:52 | INFO    | src.models.transformer | epoch 1/4 {'epoch': 1, 'train_loss': 0.6429, 'epoch_seconds': 1.6, 'val_loss': 0.5919, 'val_accuracy': 0.7033, 'val_macro_f1': 0.6989}
+09:25:55 | INFO    | src.models.transformer | epoch 2/4 {'epoch': 2, 'train_loss': 0.4876, 'epoch_seconds': 1.6, 'val_loss': 0.5836, 'val_accuracy': 0.72, 'val_macro_f1': 0.72}
+09:26:00 | INFO    | src.models.transformer | epoch 3/4 {'epoch': 3, 'train_loss': 0.362, 'epoch_seconds': 1.6, 'val_loss': 0.6158, 'val_accuracy': 0.7278, 'val_macro_f1': 0.7273}
+09:26:03 | INFO    | src.models.transformer | epoch 4/4 {'epoch': 4, 'train_loss': 0.2903, 'epoch_seconds': 1.6, 'val_loss': 0.6345, 'val_accuracy': 0.72, 'val_macro_f1': 0.7193}
+09:26:03 | INFO    | src.models.transformer | 恢复验证集最佳模型 (epoch=3, val_macro_f1=0.7273)
+09:26:13 | INFO    | src.extensions |   [transformer | 10% | seed=44 | n=510] acc=0.7404 macro_f1=0.7404 (26.7s)
+09:26:13 | INFO    | src.models.transformer | 加载 Transformer 模型 bert-base-uncased (num_labels=2) -> cuda
+/root/miniconda/envs/qevasion/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at bert-base-uncased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+09:26:14 | INFO    | src.models.transformer | 开始微调: model=bert-base-uncased train=1530 val=900 epochs=4 bs=16 max_len=512 lr=2e-05 precision=fp16
+09:26:21 | INFO    | src.models.transformer | epoch 1/4 {'epoch': 1, 'train_loss': 0.6585, 'epoch_seconds': 4.8, 'val_loss': 0.5506, 'val_accuracy': 0.7433, 'val_macro_f1': 0.7397}
+09:26:28 | INFO    | src.models.transformer | epoch 2/4 {'epoch': 2, 'train_loss': 0.4284, 'epoch_seconds': 4.8, 'val_loss': 0.5113, 'val_accuracy': 0.7844, 'val_macro_f1': 0.7844}
+09:26:35 | INFO    | src.models.transformer | epoch 3/4 {'epoch': 3, 'train_loss': 0.2668, 'epoch_seconds': 4.7, 'val_loss': 0.5643, 'val_accuracy': 0.7867, 'val_macro_f1': 0.7865}
+09:26:42 | INFO    | src.models.transformer | epoch 4/4 {'epoch': 4, 'train_loss': 0.1935, 'epoch_seconds': 4.8, 'val_loss': 0.5966, 'val_accuracy': 0.7878, 'val_macro_f1': 0.7877}
+09:26:42 | INFO    | src.models.transformer | 恢复验证集最佳模型 (epoch=4, val_macro_f1=0.7877)
+09:26:52 | INFO    | src.extensions |   [transformer | 30% | seed=42 | n=1530] acc=0.8155 macro_f1=0.8155 (38.9s)
+09:26:52 | INFO    | src.models.transformer | 加载 Transformer 模型 bert-base-uncased (num_labels=2) -> cuda
+/root/miniconda/envs/qevasion/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at bert-base-uncased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+09:26:53 | INFO    | src.models.transformer | 开始微调: model=bert-base-uncased train=1530 val=900 epochs=4 bs=16 max_len=512 lr=2e-05 precision=fp16
+09:27:00 | INFO    | src.models.transformer | epoch 1/4 {'epoch': 1, 'train_loss': 0.6406, 'epoch_seconds': 4.8, 'val_loss': 0.5827, 'val_accuracy': 0.7078, 'val_macro_f1': 0.7063}
+09:27:07 | INFO    | src.models.transformer | epoch 2/4 {'epoch': 2, 'train_loss': 0.4827, 'epoch_seconds': 4.8, 'val_loss': 0.5167, 'val_accuracy': 0.7689, 'val_macro_f1': 0.7682}
+09:27:14 | INFO    | src.models.transformer | epoch 3/4 {'epoch': 3, 'train_loss': 0.3573, 'epoch_seconds': 4.8, 'val_loss': 0.5388, 'val_accuracy': 0.7733, 'val_macro_f1': 0.7723}
+09:27:21 | INFO    | src.models.transformer | epoch 4/4 {'epoch': 4, 'train_loss': 0.2826, 'epoch_seconds': 4.9, 'val_loss': 0.5659, 'val_accuracy': 0.7689, 'val_macro_f1': 0.7686}
+09:27:21 | INFO    | src.models.transformer | 恢复验证集最佳模型 (epoch=3, val_macro_f1=0.7723)
+09:27:31 | INFO    | src.extensions |   [transformer | 30% | seed=43 | n=1530] acc=0.7910 macro_f1=0.7903 (39.1s)
+09:27:31 | INFO    | src.models.transformer | 加载 Transformer 模型 bert-base-uncased (num_labels=2) -> cuda
+/root/miniconda/envs/qevasion/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at bert-base-uncased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+09:27:32 | INFO    | src.models.transformer | 开始微调: model=bert-base-uncased train=1530 val=900 epochs=4 bs=16 max_len=512 lr=2e-05 precision=fp16
+09:27:40 | INFO    | src.models.transformer | epoch 1/4 {'epoch': 1, 'train_loss': 0.6056, 'epoch_seconds': 4.7, 'val_loss': 0.533, 'val_accuracy': 0.7511, 'val_macro_f1': 0.751}
+09:27:47 | INFO    | src.models.transformer | epoch 2/4 {'epoch': 2, 'train_loss': 0.4201, 'epoch_seconds': 4.7, 'val_loss': 0.4956, 'val_accuracy': 0.7922, 'val_macro_f1': 0.7921}
+09:27:53 | INFO    | src.models.transformer | epoch 3/4 {'epoch': 3, 'train_loss': 0.2647, 'epoch_seconds': 4.8, 'val_loss': 0.5513, 'val_accuracy': 0.7967, 'val_macro_f1': 0.7963}
+09:28:00 | INFO    | src.models.transformer | epoch 4/4 {'epoch': 4, 'train_loss': 0.1922, 'epoch_seconds': 4.8, 'val_loss': 0.5754, 'val_accuracy': 0.7956, 'val_macro_f1': 0.7956}
+09:28:00 | INFO    | src.models.transformer | 恢复验证集最佳模型 (epoch=3, val_macro_f1=0.7963)
+09:28:10 | INFO    | src.extensions |   [transformer | 30% | seed=44 | n=1530] acc=0.8126 macro_f1=0.8124 (38.9s)
+09:28:10 | INFO    | src.models.transformer | 加载 Transformer 模型 bert-base-uncased (num_labels=2) -> cuda
+/root/miniconda/envs/qevasion/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at bert-base-uncased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+09:28:12 | INFO    | src.models.transformer | 开始微调: model=bert-base-uncased train=5100 val=900 epochs=4 bs=16 max_len=512 lr=2e-05 precision=fp16
+09:28:30 | INFO    | src.models.transformer | epoch 1/4 {'epoch': 1, 'train_loss': 0.5659, 'epoch_seconds': 15.9, 'val_loss': 0.4609, 'val_accuracy': 0.7989, 'val_macro_f1': 0.798}
+09:28:48 | INFO    | src.models.transformer | epoch 2/4 {'epoch': 2, 'train_loss': 0.3409, 'epoch_seconds': 15.8, 'val_loss': 0.4211, 'val_accuracy': 0.8289, 'val_macro_f1': 0.8287}
+09:29:06 | INFO    | src.models.transformer | epoch 3/4 {'epoch': 3, 'train_loss': 0.194, 'epoch_seconds': 16.0, 'val_loss': 0.5739, 'val_accuracy': 0.8256, 'val_macro_f1': 0.8252}
+09:29:24 | INFO    | src.models.transformer | epoch 4/4 {'epoch': 4, 'train_loss': 0.1199, 'epoch_seconds': 15.8, 'val_loss': 0.6676, 'val_accuracy': 0.8356, 'val_macro_f1': 0.8355}
+09:29:24 | INFO    | src.models.transformer | 恢复验证集最佳模型 (epoch=4, val_macro_f1=0.8355)
+09:29:34 | INFO    | src.extensions |   [transformer | 100% | seed=42 | n=5100] acc=0.8537 macro_f1=0.8537 (83.6s)
+09:29:34 | INFO    | src.models.transformer | 加载 Transformer 模型 bert-base-uncased (num_labels=2) -> cuda
+/root/miniconda/envs/qevasion/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at bert-base-uncased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+09:29:35 | INFO    | src.models.transformer | 开始微调: model=bert-base-uncased train=5100 val=900 epochs=4 bs=16 max_len=512 lr=2e-05 precision=fp16
+09:29:54 | INFO    | src.models.transformer | epoch 1/4 {'epoch': 1, 'train_loss': 0.5539, 'epoch_seconds': 15.9, 'val_loss': 0.4421, 'val_accuracy': 0.8011, 'val_macro_f1': 0.8006}
+09:30:12 | INFO    | src.models.transformer | epoch 2/4 {'epoch': 2, 'train_loss': 0.3217, 'epoch_seconds': 16.0, 'val_loss': 0.4127, 'val_accuracy': 0.8322, 'val_macro_f1': 0.8318}
+09:30:30 | INFO    | src.models.transformer | epoch 3/4 {'epoch': 3, 'train_loss': 0.1674, 'epoch_seconds': 15.8, 'val_loss': 0.623, 'val_accuracy': 0.8267, 'val_macro_f1': 0.8267}
+09:30:48 | INFO    | src.models.transformer | epoch 4/4 {'epoch': 4, 'train_loss': 0.1024, 'epoch_seconds': 15.8, 'val_loss': 0.6829, 'val_accuracy': 0.8344, 'val_macro_f1': 0.8344}
+09:30:48 | INFO    | src.models.transformer | 恢复验证集最佳模型 (epoch=4, val_macro_f1=0.8344)
+09:30:58 | INFO    | src.extensions |   [transformer | 100% | seed=43 | n=5100] acc=0.8488 macro_f1=0.8488 (83.8s)
+09:30:58 | INFO    | src.models.transformer | 加载 Transformer 模型 bert-base-uncased (num_labels=2) -> cuda
+/root/miniconda/envs/qevasion/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at bert-base-uncased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+09:30:59 | INFO    | src.models.transformer | 开始微调: model=bert-base-uncased train=5100 val=900 epochs=4 bs=16 max_len=512 lr=2e-05 precision=fp16
+09:31:18 | INFO    | src.models.transformer | epoch 1/4 {'epoch': 1, 'train_loss': 0.5424, 'epoch_seconds': 16.1, 'val_loss': 0.4543, 'val_accuracy': 0.7989, 'val_macro_f1': 0.7972}
+09:31:39 | INFO    | src.models.transformer | epoch 2/4 {'epoch': 2, 'train_loss': 0.3308, 'epoch_seconds': 18.7, 'val_loss': 0.4478, 'val_accuracy': 0.8222, 'val_macro_f1': 0.821}
+09:31:58 | INFO    | src.models.transformer | epoch 3/4 {'epoch': 3, 'train_loss': 0.1934, 'epoch_seconds': 17.1, 'val_loss': 0.5656, 'val_accuracy': 0.8333, 'val_macro_f1': 0.8333}
+09:32:18 | INFO    | src.models.transformer | epoch 4/4 {'epoch': 4, 'train_loss': 0.1176, 'epoch_seconds': 17.3, 'val_loss': 0.6514, 'val_accuracy': 0.8344, 'val_macro_f1': 0.8343}
+09:32:18 | INFO    | src.models.transformer | 恢复验证集最佳模型 (epoch=4, val_macro_f1=0.8343)
+09:32:28 | INFO    | src.extensions |   [transformer | 100% | seed=44 | n=5100] acc=0.8479 macro_f1=0.8478 (90.5s)
+09:32:29 | INFO    | src.extensions | 数据效率实验完成，汇总:
+      model  fraction  n_train  runs  accuracy_mean  accuracy_std  macro_f1_mean  macro_f1_std  macro_precision_mean  macro_precision_std  macro_recall_mean  macro_recall_std  macro_f1_relative_to_full
+  embedding       0.1      510     3       0.729148      0.006803       0.729119      0.006809              0.729426             0.006728           0.729283          0.006769                     0.9580
+  embedding       0.3     1530     3       0.745622      0.005737       0.745618      0.005739              0.745755             0.005636           0.745725          0.005689                     0.9797
+  embedding       1.0     5100     3       0.761120      0.000000       0.761106      0.000000              0.761441             0.000000           0.761292          0.000000                     1.0000
+      tfidf       0.1      510     3       0.525413      0.004892       0.521039      0.003098              0.525469             0.005269           0.524554          0.004501                     0.9268
+      tfidf       0.3     1530     3       0.540301      0.006033       0.535841      0.005524              0.540723             0.006351           0.539308          0.005962                     0.9531
+      tfidf       1.0     5100     3       0.564342      0.000000       0.562190      0.000000              0.564727             0.000000           0.563651          0.000000                     1.0000
+transformer       0.1      510     3       0.747147      0.009785       0.747070      0.009817              0.747614             0.009469           0.747277          0.009670                     0.8788
+transformer       0.3     1530     3       0.806334      0.013396       0.806047      0.013724              0.807418             0.012202           0.806115          0.013669                     0.9481
+transformer       1.0     5100     3       0.850143      0.003151       0.850129      0.003165              0.850524             0.002818           0.850305          0.003059                     1.0000
+09:32:29 | INFO    | run_extension | 扩展实验完成，产物目录: /workspace/qevasion_final/outputs/extensions
+09:32:30 | INFO    | src.analysis | 误判分析已写入 /workspace/qevasion_final/outputs/error_analysis/source_transformer.md（97/308 错误）
+09:32:30 | INFO    | src.analysis | 误判分析已写入 /workspace/qevasion_final/outputs/error_analysis/transfer_transformer.md（817/5463 错误）
+09:32:30 | INFO    | error_analysis | 已生成: /workspace/qevasion_final/outputs/error_analysis/source_transformer.md
+09:32:30 | INFO    | error_analysis | 已生成: /workspace/qevasion_final/outputs/error_analysis/source_transformer.csv
+09:32:30 | INFO    | error_analysis | 已生成: /workspace/qevasion_final/outputs/error_analysis/transfer_transformer.md
+09:32:30 | INFO    | error_analysis | 已生成: /workspace/qevasion_final/outputs/error_analysis/transfer_transformer.csv
+09:32:33 | INFO    | src.report | 结果汇总表已写入 /workspace/qevasion_final/outputs/report_tables.md
+09:32:33 | INFO    | build_tables | 汇总完成，共 89 行 → /workspace/qevasion_final/outputs/report_tables.md
+[done] 结果已生成到 outputs/，汇总表见 outputs/report_tables.md

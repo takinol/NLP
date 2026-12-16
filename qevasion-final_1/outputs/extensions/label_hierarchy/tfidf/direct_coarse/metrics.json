@@ -1,0 +1,85 @@
+{
+  "model": "tfidf",
+  "dataset": "qevasion_val",
+  "setting": "hierarchy_direct_coarse",
+  "split": "val",
+  "label_names": [
+    "Clear Reply",
+    "Ambivalent Reply",
+    "Clear Non-Reply"
+  ],
+  "n": 499,
+  "accuracy": 0.6212424849699398,
+  "macro_precision": 0.572489047772959,
+  "macro_recall": 0.5050593441453141,
+  "macro_f1": 0.5223962385673973,
+  "weighted_f1": 0.5943449170467252,
+  "per_class": {
+    "Clear Reply": {
+      "precision": 0.4606741573033708,
+      "recall": 0.2789115646258503,
+      "f1": 0.3474576271186441,
+      "support": 147
+    },
+    "Ambivalent Reply": {
+      "precision": 0.6621983914209115,
+      "recall": 0.8288590604026845,
+      "f1": 0.736214605067064,
+      "support": 298
+    },
+    "Clear Non-Reply": {
+      "precision": 0.5945945945945946,
+      "recall": 0.4074074074074074,
+      "f1": 0.4835164835164835,
+      "support": 54
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Clear Reply",
+      "Ambivalent Reply",
+      "Clear Non-Reply"
+    ],
+    "matrix": [
+      [
+        41,
+        101,
+        5
+      ],
+      [
+        41,
+        247,
+        10
+      ],
+      [
+        7,
+        25,
+        22
+      ]
+    ]
+  },
+  "meta": {
+    "seed": 42,
+    "n_train": 2873,
+    "n_eval": 499,
+    "eval_split": "val (QEvasion 官方 test 无 evasion_label)",
+    "direct_best_params": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "C": 2.0,
+      "n_features": 10768
+    },
+    "fine_best_params": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": "balanced",
+      "C": 2.0,
+      "n_features": 60000
+    }
+  }
+}

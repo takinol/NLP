@@ -1,0 +1,90 @@
+# =============================================================================
+# QEvasion 期末大作业实验配置（唯一事实来源，所有脚本共用）
+# 切换迁移数据集：修改 migration.name 为 qnli / lcqmc / local，必要时同步修改
+# embedding.model_name 与 transformer.model_name（中文任务建议改用中文模型）。
+# =============================================================================
+
+paths:
+  data_dir: data
+  output_dir: outputs
+  hf_cache_dir: ""            # 留空使用默认 ~/.cache/huggingface；可改为本地大目录
+
+seed: 42
+device: auto                  # auto | cuda | cpu
+
+source:
+  hf_name: ailsntua/QEvasion
+  hf_config: null
+  val_ratio: 0.15             # 从官方 train 中按访谈（title）分组划出验证集
+  label_names:                # 类别顺序即 id（0,1,2）
+    - Clear Reply
+    - Ambivalent Reply
+    - Clear Non-Reply
+
+migration:
+  name: qnli                  # qnli | lcqmc | local
+  max_train: 6000             # 迁移训练池上限（分层抽样，固定种子）；0 表示全量
+  max_test: 0                 # 迁移测试集上限；0 表示使用全部有标签官方验证集
+  val_ratio: 0.15
+  # 直接迁移时的源→目标标签映射（按源类别 id -> 目标类别 id）。设为 null 表示不做直接迁移。
+  # 默认值仅对 qnli 有意义：Clear Reply -> entailment，Ambivalent/Clear Non-Reply -> not_entailment
+  direct_label_map:
+    0: 0
+    1: 1
+    2: 1
+  local:                      # migration.name = local 时使用（WildGuardMix / EZ-STANCE 等）
+    path: ""
+    text_a_col: text_a
+    text_b_col: text_b
+    label_col: label
+    group_col: ""
+    split_col: ""
+    test_split_values: ["test", "validation", "dev"]
+    label_names: []           # 标签为字符串时给出顺序；为空则按字典序自动推断
+
+tfidf:
+  tune_on_val: true           # 主实验在验证集上做小网格选择；扩展实验使用 fixed
+  ngram_ranges: [[1, 1], [1, 2]]
+  class_weights: [null, balanced]
+  Cs: [2.0]
+  fixed:
+    ngram_range: [1, 2]
+    class_weight: balanced
+    C: 2.0
+  min_df: 2
+  max_features: 60000
+  sublinear_tf: true
+  strip_accents: unicode
+  max_iter: 2000
+
+embedding:
+  model_name: BAAI/bge-base-en-v1.5   # 中文可改 BAAI/bge-base-zh-v1.5
+  batch_size: 64
+  max_seq_length: 512
+  pair_feature: concat_diff   # concat | concat_diff  (concat_diff = [a; b; |a-b|])
+  Cs: [1.0]
+  class_weight: balanced
+  max_iter: 3000
+
+transformer:
+  model_name: bert-base-uncased       # 中文可改 bert-base-chinese
+  max_length: 512
+  train_batch_size: 16
+  eval_batch_size: 64
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  num_epochs: 4
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  early_stopping_patience: 2
+  use_class_weights: false
+  precision: auto             # auto | fp32 | fp16 | bf16；V100 上 auto 会选 fp16
+  save_model: true
+
+extensions:
+  data_efficiency:
+    fractions: [0.1, 0.3, 1.0]
+    seeds: [42, 43, 44]
+    models: [tfidf, embedding, transformer]   # 可按算力删减
+  label_hierarchy:
+    models: [tfidf]           # 可选加入 transformer（耗时增加）

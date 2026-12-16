@@ -1,0 +1,95 @@
+{
+  "model": "tfidf",
+  "dataset": "qnli",
+  "setting": "direct_transfer",
+  "split": "test",
+  "label_names": [
+    "Entailment",
+    "Not Entailment"
+  ],
+  "n": 5463,
+  "accuracy": 0.5052169137836353,
+  "macro_precision": 0.49982360940065684,
+  "macro_recall": 0.49998894134785804,
+  "macro_f1": 0.34932455771640664,
+  "weighted_f1": 0.3527642170312782,
+  "per_class": {
+    "Entailment": {
+      "precision": 0.4942528735632184,
+      "recall": 0.015914137675795706,
+      "f1": 0.03083542488347078,
+      "support": 2702
+    },
+    "Not Entailment": {
+      "precision": 0.5053943452380952,
+      "recall": 0.9840637450199203,
+      "f1": 0.6678136905493425,
+      "support": 2761
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Entailment",
+      "Not Entailment"
+    ],
+    "matrix": [
+      [
+        43,
+        2659
+      ],
+      [
+        44,
+        2717
+      ]
+    ]
+  },
+  "meta": {
+    "direct_label_map": {
+      "0": 0,
+      "1": 1,
+      "2": 1
+    },
+    "source_label_names": [
+      "Clear Reply",
+      "Ambivalent Reply",
+      "Clear Non-Reply"
+    ],
+    "note": "源任务模型直接预测迁移测试集，按标签映射聚合源类别概率；未使用任何目标域训练数据",
+    "runtime": {
+      "timestamp": "2026-12-16T09:23:51",
+      "python": "3.10.22",
+      "platform": "Linux-6.6.117-45.14.1.tl4.x86_64-x86_64-with-glibc2.39",
+      "command": "scripts/run_main.py --config configs/config.yaml --stage all",
+      "git_commit": "40b141b123a691de5fd6588bf6637ecf1da70a14",
+      "packages": {
+        "numpy": "1.26.4",
+        "pandas": "2.2.2",
+        "scipy": "1.13.1",
+        "sklearn": "1.5.2",
+        "torch": "2.4.1+cu121",
+        "transformers": "4.44.2",
+        "datasets": "2.21.0",
+        "sentence_transformers": "3.1.1",
+        "pyarrow": "17.0.0"
+      },
+      "cuda_available": true,
+      "cuda_version": "12.1",
+      "gpu_name": "Tesla V100-SXM2-32GB",
+      "gpu_capability": [
+        7,
+        0
+      ],
+      "gpu_memory_gb": 31.73,
+      "device": "cuda:0 Tesla V100-SXM2-32GB (31.7 GB, sm_70)"
+    },
+    "source_best_params": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "C": 2.0,
+      "n_features": 10768
+    }
+  }
+}
